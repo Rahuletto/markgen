@@ -10,8 +10,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.4.1",
-    "@astrojs/react": "^3.0.9",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^6.0.6",
     "@fontsource-variable/dm-sans": "^5.0.3",
     "@fontsource-variable/jetbrains-mono": "^5.0.19",
     "@remirror/extension-react-language-select": "^0.1.0",
@@ -21,7 +21,7 @@
     "@remirror/styles": "^2.0.7",
     "@types/react": "^18.2.48",
     "@types/react-dom": "^18.2.18",
-    "astro": "^4.2.1",
+    "astro": "^7.4.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "refractor": "^4.8.1",
