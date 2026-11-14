@@ -40,10 +40,7 @@ import { cx } from "remirror";
 import { CodeBlockLanguageSelect } from "@remirror/extension-react-language-select";
 import { ExtensionCodeBlockTheme } from "@remirror/theme";
 
-import {
-  TableComponents,
-  TableExtension,
-} from "@remirror/extension-react-tables";
+import { TableComponents, TableExtension } from "@remirror/extension-react-tables";
 
 import { ExtensionPriority } from "remirror";
 import {
@@ -81,7 +78,7 @@ import {
 } from "@remirror/react";
 import { Suspense, useCallback, useEffect, useState } from "react";
 
-export const MDEditor = ({} = {}) => {
+export const MDEditor = () => {
   const [val, setVal] = useState<any>("");
 
   const markdown = useRemirror({
@@ -95,7 +92,7 @@ export const MDEditor = ({} = {}) => {
     if (stored) {
       setVal(stored);
       markdown.manager.view.updateState(
-        markdown.manager.createState({ content: JSON.parse(stored) })
+        markdown.manager.createState({ content: JSON.parse(stored) }),
       );
     }
   }, []);
@@ -127,7 +124,7 @@ export const MDEditor = ({} = {}) => {
 
           return true; // Prevents any further key handlers from being run.
         },
-        [getMarkdown]
+        [getMarkdown],
       );
 
       useKeymap("Mod-s", handleSaveShortcut);
@@ -168,7 +165,7 @@ export const MDEditor = ({} = {}) => {
               offset={{ x: 5, y: 5 }}
               className={cx(
                 ExtensionCodeBlockTheme.LANGUAGE_SELECT_POSITIONER,
-                ExtensionCodeBlockTheme.LANGUAGE_SELECT_WIDTH
+                ExtensionCodeBlockTheme.LANGUAGE_SELECT_WIDTH,
               )}
             />
           </Remirror>
@@ -181,14 +178,7 @@ export const MDEditor = ({} = {}) => {
 const extensions = () => [
   new LinkExtension({
     autoLink: true,
-    autoLinkAllowedTLDs: [
-      ...TOP_50_TLDS,
-      ...tlds,
-      "dev",
-      "id",
-      "london",
-      "tech",
-    ],
+    autoLinkAllowedTLDs: [...TOP_50_TLDS, ...tlds, "dev", "id", "london", "tech"],
     defaultProtocol: "https",
   }),
   new BoldExtension(),
