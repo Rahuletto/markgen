@@ -8,3 +8,13 @@ Made by [Rahuletto](https://marban.is-a.dev) with [Remirror](https://remirror.io
 
 Made as a joke
 > My university gave assignments to write programs but rather use MSWord to send them instead of paste bins. As everyone knows MSWord with codes suck. So i made a Markdown editor so i can export it as PDF and submit instead.
+## Tooling
+
+Linting uses `oxlint` and formatting uses `oxfmt`:
+
+```bash
+bun run lint          # oxlint
+bun run lint:fix      # oxlint --fix
+bun run format        # oxfmt
+bun run format:check  # oxfmt --check
+```
